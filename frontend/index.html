@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VITAI – Neon RAG Chat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="stars"></div>
+    <div class="app">
+      <div class="glow-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <header class="header">
+        <div class="logo-glow">
+          <h1>VIT Assistant</h1>
+        </div>
+        <span class="tagline">How may I help you?</span>
+      </header>
+
+      <form id="chatForm" class="chat-container">
+        <div id="messages" class="messages"></div>
+
+        <div class="input-row">
+          <div class="input-wrapper">
+            <span class="input-icon">✨</span>
+            <input
+              id="prompt"
+              type="text"
+              placeholder="Ask me about your docs..."
+              autocomplete="off"
+            />
+            <span class="input-cursor"></span>
+          </div>
+          <button type="submit" id="sendBtn" title="Send" class="send-btn">
+            <span class="send-icon">⚡</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
