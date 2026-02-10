@@ -1,50 +1,30 @@
-from pypdf import PdfReader
-from sentence_transformers import SentenceTransformer
+import json
+import os
 import faiss
 import numpy as np
-import os
+from sentence_transformers import SentenceTransformer
 
-PDF_FOLDER = "data/pdfs"
+CHUNKS_FILE = "data/chunks.json"
+FAISS_INDEX_FILE = "data/faiss.index"
 
+print("🔹 Loading chunks...")
+with open(CHUNKS_FILE, "r", encoding="utf-8") as f:
+    chunks = json.load(f)
 
-def load_and_chunk():
-    full_text = ""
-    for file in os.listdir(PDF_FOLDER):
-        if file.endswith(".pdf"):
-            reader = PdfReader(os.path.join(PDF_FOLDER, file))
-            for page in reader.pages:
-                text = page.extract_text()
-                if text:
-                    full_text += text + "\n"
+print("🔹 Loading embedding model...")
+model = SentenceTransformer("all-MiniLM-L6-v2")
 
-    # chunking
-    chunks = []
-    chunk_size = 500
-    overlap = 100
-    start = 0
+print("🔹 Creating embeddings...")
+embeddings = model.encode(chunks, show_progress_bar=True)
+embeddings = np.array(embeddings).astype("float32")
 
-    while start < len(full_text):
-        end = start + chunk_size
-        chunks.append(full_text[start:end])
-        start += chunk_size - overlap
+dim = embeddings.shape[1]
+index = faiss.IndexFlatL2(dim)
+index.add(embeddings)
 
-    return chunks
+os.makedirs("data", exist_ok=True)
+faiss.write_index(index, FAISS_INDEX_FILE)
 
-
-def create_faiss_index(chunks):
-    model = SentenceTransformer("all-MiniLM-L6-v2")
-    embeddings = model.encode(chunks)
-
-    dimension = embeddings.shape[1]
-    index = faiss.IndexFlatL2(dimension)
-    index.add(np.array(embeddings))
-
-    return index, model
-
-
-if __name__ == "__main__":
-    chunks = load_and_chunk()
-    index, model = create_faiss_index(chunks)
-
-    print("✅ FAISS vector database created successfully")
-    print(f"Total chunks indexed: {len(chunks)}")
+print("✅ FAISS vector database created successfully")
+print(f"📦 Total chunks indexed: {len(chunks)}")
+print(f"💾 Saved to: {FAISS_INDEX_FILE}")

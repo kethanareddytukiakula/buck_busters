@@ -1,39 +1,48 @@
-from pypdf import PdfReader
 import os
+import json
 
-PDF_FOLDER = "data/pdfs"
-
-
-def load_all_text():
-    full_text = ""
-    for file in os.listdir(PDF_FOLDER):
-        if file.endswith(".pdf"):
-            path = os.path.join(PDF_FOLDER, file)
-            reader = PdfReader(path)
-            for page in reader.pages:
-                text = page.extract_text()
-                if text:
-                    full_text += text + "\n"
-    return full_text
+INPUT_FILE = "data/all_text.txt"
+OUTPUT_FILE = "data/chunks.json"
 
 
-def chunk_text(text, chunk_size=500, overlap=100):
+def chunk_by_event(text: str):
+    """
+    Splits text so that each chunk corresponds to one event.
+    Triggered by 'Event Name:' lines.
+    """
     chunks = []
-    start = 0
+    current_chunk = []
 
-    while start < len(text):
-        end = start + chunk_size
-        chunk = text[start:end]
-        chunks.append(chunk)
-        start += chunk_size - overlap
+    for line in text.splitlines():
+        if line.strip().startswith("Event Name:"):
+            if current_chunk:
+                chunks.append("\n".join(current_chunk).strip())
+                current_chunk = []
+        current_chunk.append(line)
+
+    if current_chunk:
+        chunks.append("\n".join(current_chunk).strip())
 
     return chunks
 
 
-if __name__ == "__main__":
-    text = load_all_text()
-    chunks = chunk_text(text)
+def main():
+    if not os.path.exists(INPUT_FILE):
+        raise FileNotFoundError(
+            f"{INPUT_FILE} not found. Run read_pdfs.py first.")
 
-    print(f"Total chunks created: {len(chunks)}")
-    print("\n--- Sample Chunk ---\n")
+    with open(INPUT_FILE, "r", encoding="utf-8") as f:
+        full_text = f.read()
+
+    chunks = chunk_by_event(full_text)
+
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        json.dump(chunks, f, indent=2, ensure_ascii=False)
+
+    print(f"✅ Created {len(chunks)} event-based chunks.")
+    print("Sample chunk:\n")
     print(chunks[0])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,241 @@
+VIT Vellore — Summary of Information, Events, Guidelines, and Contacts
+1. Overview
+Vellore Institute of Technology (VIT), Vellore is a private deemed university established in
+1984. VIT highlights strong national and international rankings and maintains notable placement
+records. (Source: VIT official site).
+2. Key Facts
+ Campuses: Vellore (main), Chennai, VIT-AP and others.
+ Programs: UG, PG, Integrated, Research programmes.
+ Notable: High placement offers and industrial partnerships.
+3. Admissions & Entrance (VITEEE)
+Admissions to B.Tech at VIT are through the VITEEE exam for UG entry. Applicants must meet
+minimum eligibility criteria (subject to the admissions page). (Source: VITEEE / Admissions
+page).
+4. Academic Calendar & Events
+VIT publishes semester academic calendars (Fall/Spring) and a public events page listing
+workshops, value-added courses and longer training modules. Student-run festivals and technical
+weeks (e.g., Yantra) are key annual events. (Source: VIT events and academic calendar).
+5. Student Life, Clubs & Festivals
+VIT hosts many student clubs (technical, artistic, entrepreneurship, cultural). Yantra is a
+large technical community and runs workshops, hackathons, and challenges; departmental and
+club-level events happen throughout the year. (Source: VIT campus clubs and Yantra pages).
+6. Code of Conduct & Hostels
+VIT provides a Code of Conduct for campus and hostels that covers ID usage, gate entry rules,
+penalties for violations, visitor and outing rules, and other disciplinary measures. Hostel
+information (rules, freshers' admission) is available on the 'Hostels' page. (Source: VIT Code
+of Conduct & Hostels pages).
+7. Placements & Career Development
+VIT's Career Development Centre publishes placement trackers with statistics: number of offers,
+top recruiters, internships, and historical highlights. VIT frequently reports large placement
+numbers and marquee offers. (Source: VIT placement tracker).
+8. Contact & Location
+VIT Vellore Address: Vellore – 632014, Tamil Nadu, India. Contact phone and email details are
+on the official contact page. (Source: VIT Contact page).
+9. How to Verify / Stay Updated
+ Always check the official VIT website (vit.ac.in) for the latest academic calendar,
+admissions notifications, and event announcements.
+ For event-specific rules (e.g., registration, fees), consult the event organizer or the
+official event page.
+ Code of conduct or hostel rules may be updated; refer to the official PDFs on the VIT site.
+
+
+Sources & References
+1. VIT official homepage — vit.ac.in
+2. VIT All Events page — vit.ac.in/all-events
+3. VIT Academic Calendar (PDF) — vit.ac.in (Academic Calendar PDF)
+4. VITEEE / Admissions — viteee.vit.ac.in and vit.ac.in/admissions
+5. VIT Code of Conduct (PDF) — vit.ac.in (Codeofconduct.pdf)
+6. VIT Placement Tracker — vit.ac.in/cdc-tracker
+7. VIT Campus Clubs — vit.ac.in/campus-category/clubs
+8. Yantra events page — yantra.vit.ac.in/events
+9. VIT Contact page — vit.ac.in/contactus
+Note: This PDF compiles public information gathered from VIT's official pages and public news. Always verify details on the official site for accuracy and updates.
+
+
+VIT Vellore – Events & Technical Festivals
+1. Overview
+VIT Vellore conducts academic, technical, cultural, and professional events throughout the year.
+These events are organized by the university, departments, and student clubs.
+2. Major Annual Events
+ Yantra – Flagship technical festival with hackathons, workshops, and competitions.
+ Riviera – Inter-college cultural fest featuring music, dance, and arts.
+ Gravitas – International-level technical fest with conferences and challenges.
+3. Department & Club Events
+Each department conducts symposiums, guest lectures, and technical meets. Student clubs
+organize regular workshops, speaker sessions, and competitions.
+4. Event Registration & Participation
+ Registrations are usually done via VIT portals or Google Forms.
+ Some events are free; others may require a registration fee.
+ Participation certificates are commonly provided.
+5. Rules & Conduct During Events
+Students must wear ID cards, follow venue rules, and maintain discipline during events. Violation of
+rules may lead to disqualification or disciplinary action.
+
+
+VIT Vellore – Student Guidelines & Code of
+ Conduct
+ 
+1. General Code of Conduct
+Students must behave responsibly, respect faculty, staff, and fellow students, and uphold the
+reputation of the university.
+2. ID Card & Campus Rules
+ ID card must be worn at all times on campus.
+ Entry into restricted areas without permission is prohibited.
+3. Attendance & Academics
+ Minimum attendance requirement must be maintained.
+ Malpractice in exams or plagiarism leads to strict action.
+4. Hostel Guidelines
+ Hostel students must follow in-time and outing rules.
+ Silence hours must be respected.
+ Visitors are allowed only as per hostel regulations.
+5. Disciplinary Actions
+Violations may result in warnings, fines, suspension, or expulsion depending on severity.
+
+
+VIT Vellore – Student Culture & Campus Life
+1. Diversity & Campus Environment
+VIT Vellore hosts students from all parts of India and many countries, creating a diverse and
+inclusive campus culture.
+2. Student Clubs & Chapters
+There are technical, cultural, literary, management, and social clubs. IEEE, ACM, CSI, and many
+other chapters actively engage students.
+3. Daily Student Life
+Student life includes academics, club activities, sports, gym, libraries, cafeterias, and hostel life.
+4. Leadership & Opportunities
+Students can become core members, event leads, or coordinators, helping them build leadership,
+communication, and management skills.
+5. Overall Experience
+VIT culture balances academic rigor with extracurricular growth, preparing students for professional
+and personal success.
+
+
+VIT Vellore – Clubs & Chapters (RAG Dataset)
+This document is structured as a Retrieval-Augmented Generation (RAG) knowledge source.
+Each club or chapter entry is self-contained, metadata-rich, and optimized for AI chatbot retrieval.
+IEEE VIT Vellore
+Category: Technical / Professional
+Purpose: Promotes engineering, research, and professional development.
+Activities: Workshops, paper presentations, hackathons, expert talks.
+Recruitment Cycle: Fall semester
+Instagram Handle: @ieeevit
+[IMAGE PLACEHOLDER] IEEE workshop or event poster
+ACM VIT
+Category: Computer Science / Research
+Purpose: Encourages computing research and competitive programming.
+Activities: Coding contests, research sessions, seminars.
+Recruitment Cycle: Academic year start
+Instagram Handle: @acmvit
+[IMAGE PLACEHOLDER] ACM coding event banner
+Yantra
+Category: Technical Community
+Purpose: Central technical fest community of VIT.
+Activities: Hackathons, tech competitions, workshops.
+Recruitment Cycle: Multiple cycles
+Instagram Handle: @yantravit
+[IMAGE PLACEHOLDER] Yantra fest stage photo
+VIT Dance Club
+Category: Cultural
+Purpose: Promotes dance and stage performance.
+Activities: Performances, auditions, competitions.
+
+
+Recruitment Cycle: Annual auditions
+Instagram Handle: @vitdanceclub
+[IMAGE PLACEHOLDER] Dance performance photo
+VIT Photography Club
+Category: Arts / Media
+Purpose: Encourages photography and visual storytelling.
+Activities: Photo walks, exhibitions, workshops.
+Recruitment Cycle: Open recruitment
+Instagram Handle: @photographyclubvit
+[IMAGE PLACEHOLDER] Photography exhibition image
+
+
+VIT Vellore – Examination Guidelines (RAG
+ Dataset)
+ 
+This document is designed as a Retrieval■Augmented Generation (RAG) dataset. Each section
+is intentionally concise, well■labeled, and suitable for vector embeddings to enable accurate,
+source■grounded chatbot responses related to VIT examinations.
+General Examination Rules
+Students must adhere strictly to VIT examination rules. Any form of malpractice, misconduct, or
+violation of instructions may lead to disciplinary action including debarment or suspension.
+[IMAGE PLACEHOLDER] Image Placeholder: Examination hall overview
+Eligibility & Attendance Requirement
+Students must meet the minimum attendance criteria prescribed by VIT to be eligible for
+end■semester examinations. Attendance shortage may result in exam disqualification.
+[IMAGE PLACEHOLDER] Image Placeholder: Attendance verification system
+Exam Hall Entry Guidelines
+Students must enter the examination hall at least 15 minutes before the scheduled time. Late entry
+may not be permitted once the exam has commenced.
+[IMAGE PLACEHOLDER] Image Placeholder: Exam hall entry process
+Mandatory Items to Carry
+Students must carry their valid VIT ID card and permitted stationery. Electronic devices, smart
+watches, and unauthorized materials are strictly prohibited.
+[IMAGE PLACEHOLDER] Image Placeholder: Allowed and prohibited items
+Online / Digital Examination Rules
+For online or computer■based exams, students must follow login protocols, system checks, and
+proctoring rules. Any attempt to bypass monitoring systems is treated as malpractice.
+[IMAGE PLACEHOLDER] Image Placeholder: Online exam proctoring setup
+
+
+Malpractice & Disciplinary Actions
+Malpractice includes copying, impersonation, possession of unauthorized materials, or disruptive
+behavior. Penalties range from exam cancellation to expulsion.
+[IMAGE PLACEHOLDER] Image Placeholder: Malpractice warning notice
+Post■Exam Regulations
+Students must submit answer scripts properly and remain seated until permitted to leave. Question
+papers must not be removed unless explicitly allowed.
+[IMAGE PLACEHOLDER] Image Placeholder: Answer script submission process
+Re■Examination & Grievance Redressal
+Requests for re■evaluation, re■examination, or grievances must be submitted within the specified
+timeline through official VIT academic portals.
+[IMAGE PLACEHOLDER] Image Placeholder: Academic grievance portal
+Source Note: This dataset is compiled from publicly available VIT academic regulations and standard
+examination practices. For official and latest updates, always refer to VIT's official examination circulars and
+portals.
+
+
+VIT University – Events Dataset (Sample for RAGChatbot)
+Event Name: TechNova 2026
+Date: 15 March 2026
+Description: A national-level technical symposium featuring hackathons, coding
+contests, AI workshops, and tech talks by industry experts.
+Event Name: Yantra Robotics Expo
+Date: 22 March 2026
+Description: An exhibition showcasing student-built robots, automation projects,
+and live demonstrations from robotics clubs.
+Event Name: Vibrance Cultural Fest
+Date: 2–4 April 2026
+Description: VIT’s flagship cultural festival including music concerts, dance
+battles, fashion shows, and celebrity performances.
+Event Name: Research Conclave
+Date: 10 April 2026
+Description: An academic research event where students present papers,
+posters, and prototypes evaluated by faculty panels.
+Event Name: Startup Ignite
+Date: 18 April 2026
+Description: Entrepreneurship-focused event with pitch competitions, startup
+mentorship sessions, and VC networking.
+Event Name: Sports Fiesta
+Date: 25–28 April 2026
+Description: Inter-school and inter-college sports tournament including football,
+cricket, athletics, and indoor games.
+Event Name: Green Campus Drive
+Date: 5 May 2026
+Description: An environmental awareness initiative involving tree plantation,
+sustainability talks, and eco-project showcases.
+Event Name: AI & Data Science Bootcamp
+Date: 12–14 May 2026
+
+
+Description: A hands-on bootcamp covering machine learning, deep learning, and
+real-world data science applications.
+Event Name: Freshers Orientation Program
+Date: 20 July 2026
+Description: Official orientation event introducing new students to campus life,
+academic policies, clubs, and student services.
+Event Name: Placement Readiness Week
+Date: 1–5 August 2026
+Description: Career-focused sessions on resume building, mock interviews,
+aptitude training, and alumni talks.

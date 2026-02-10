@@ -1,29 +1,38 @@
-from pypdf import PdfReader
 import os
+from PyPDF2 import PdfReader
 
-PDF_FOLDER = "data/pdfs"
+PDF_DIR = "data/pdfs"
+OUTPUT_FILE = "data/all_text.txt"
 
 
-def read_pdfs():
-    for file in os.listdir(PDF_FOLDER):
-        if file.endswith(".pdf"):
-            file_path = os.path.join(PDF_FOLDER, file)
+def read_all_pdfs():
+    if not os.path.exists(PDF_DIR):
+        raise FileNotFoundError(f"PDF directory not found: {PDF_DIR}")
+
+    all_text = []
+
+    for file in os.listdir(PDF_DIR):
+        if file.lower().endswith(".pdf"):
+            pdf_path = os.path.join(PDF_DIR, file)
             print(f"\n--- Reading: {file} ---")
 
-            reader = PdfReader(file_path)
+            reader = PdfReader(pdf_path)
+            for page in reader.pages:
+                text = page.extract_text()
+                if text:
+                    all_text.append(text)
 
-            if len(reader.pages) == 0:
-                print("No pages found in this PDF.")
-                continue
+    if not all_text:
+        raise RuntimeError("No text extracted from PDFs")
 
-            # Print text from the first page only (for testing)
-            text = reader.pages[0].extract_text()
+    os.makedirs("data", exist_ok=True)
 
-            if text:
-                print(text[:500])  # first 500 characters
-            else:
-                print("No text extracted (this PDF may be scanned).")
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        f.write("\n\n".join(all_text))
+
+    print(f"\n✅ all_text.txt created at: {OUTPUT_FILE}")
+    print(f"📄 Total characters: {len(''.join(all_text))}")
 
 
 if __name__ == "__main__":
-    read_pdfs()
+    read_all_pdfs()

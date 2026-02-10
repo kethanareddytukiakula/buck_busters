@@ -1,22 +1,23 @@
+import os
+import json
+import faiss
+import numpy as np
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-import os
-import faiss
-import numpy as np
 from sentence_transformers import SentenceTransformer
-from pypdf import PdfReader
 from groq import Groq
 
-# -------------------- CONFIG --------------------
+# ---------------- CONFIG ----------------
+DATA_DIR = "data"
+CHUNKS_FILE = os.path.join(DATA_DIR, "chunks.json")
+FAISS_INDEX_FILE = os.path.join(DATA_DIR, "faiss.index")
 
-PDF_FOLDER = "data/pdfs"
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 TOP_K = 5
+SIMILARITY_THRESHOLD = 0.35  # PDF relevance cutoff
 
-# -------------------- APP --------------------
-
-app = FastAPI()
+# ---------------- APP ----------------
+app = FastAPI(title="VIT Assistant API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -25,93 +26,84 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# -------------------- MODELS --------------------
-
+# ---------------- LOAD MODELS ----------------
 print("🔹 Loading embedding model...")
-embed_model = SentenceTransformer(EMBEDDING_MODEL)
+embedder = SentenceTransformer("all-MiniLM-L6-v2")
 
-groq_client = Groq()
+print("🔹 Loading chunks...")
+with open(CHUNKS_FILE, "r", encoding="utf-8") as f:
+    chunks = json.load(f)
 
-# -------------------- LOAD PDF TEXT --------------------
-
-
-def load_all_text():
-    text = ""
-    for file in os.listdir(PDF_FOLDER):
-        if file.endswith(".pdf"):
-            reader = PdfReader(os.path.join(PDF_FOLDER, file))
-            for page in reader.pages:
-                page_text = page.extract_text()
-                if page_text:
-                    text += page_text + "\n"
-    return text
-
-
-def chunk_text(text, size=500):
-    return [text[i:i + size] for i in range(0, len(text), size)]
-
-
-print("🔹 Loading documents...")
-raw_text = load_all_text()
-chunks = chunk_text(raw_text)
-
-# -------------------- VECTOR STORE --------------------
-
-print("🔹 Building vector index...")
-embeddings = embed_model.encode(chunks)
-index = faiss.IndexFlatL2(embeddings.shape[1])
-index.add(np.array(embeddings))
+print("🔹 Loading FAISS index...")
+index = faiss.read_index(FAISS_INDEX_FILE)
 
 print("✅ Backend ready!")
 
-# -------------------- API SCHEMA --------------------
+# ---------------- LLM ----------------
+groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+# ---------------- SCHEMA ----------------
 
 
 class Question(BaseModel):
     question: str
 
-# -------------------- ASK ENDPOINT --------------------
+# ---------------- RETRIEVAL ----------------
+
+
+def retrieve_chunks(question: str):
+    query_vec = embedder.encode([question]).astype("float32")
+    distances, indices = index.search(query_vec, TOP_K)
+
+    results = []
+    for score, idx in zip(distances[0], indices[0]):
+        if idx != -1 and score < SIMILARITY_THRESHOLD:
+            results.append(chunks[idx])
+
+    return results
+
+# ---------------- ENDPOINT ----------------
 
 
 @app.post("/ask")
 def ask_bot(data: Question):
-    query = data.question.strip()
+    question = data.question.strip()
+    retrieved_chunks = retrieve_chunks(question)
 
-    if not query:
-        return {"answer": "Please ask a valid question."}
+    # -------- CASE 1: PDFs ARE RELEVANT --------
+    if retrieved_chunks:
+        context = "\n\n".join(retrieved_chunks)
 
-    # 1️⃣ Retrieve relevant chunks
-    query_embedding = embed_model.encode([query])
-    _, indices = index.search(np.array(query_embedding), TOP_K)
-    retrieved_chunks = [chunks[i] for i in indices[0]]
-
-    context = "\n".join(retrieved_chunks)
-
-    # 2️⃣ Prompt LLM (grounded, no hallucination)
-    prompt = f"""
-You are a VIT University assistant.
-
-Answer the question using ONLY the information provided below.
-Be clear, concise, and student-friendly.
-Do NOT mention sources, page numbers, or section titles.
+        prompt = f"""
+You are VIT Assistant.
+Answer using ONLY the context below.
+Be concise and factual.
 
 Context:
 {context}
 
 Question:
-{query}
+{question}
+
+Answer:
+"""
+    # -------- CASE 2: NORMAL LLM ANSWER --------
+    else:
+        prompt = f"""
+You are a helpful AI assistant.
+Answer the question clearly and accurately.
+
+Question:
+{question}
 
 Answer:
 """
 
-    # 3️⃣ Call Groq (LLaMA-3)
     response = groq_client.chat.completions.create(
         model="llama-3.1-8b-instant",
         messages=[{"role": "user", "content": prompt}],
-        temperature=0.2,
-        max_tokens=200
+        temperature=0.3,
+        max_tokens=300,
     )
 
-    return {
-        "answer": response.choices[0].message.content.strip()
-    }
+    return {"answer": response.choices[0].message.content.strip()}
